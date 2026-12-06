@@ -35,7 +35,7 @@ int best(int i, int j) {
   return result;
 }
 
-int main(void) {
+int main(int argc, char *argv[]) {
   int n;
   scanf("%d", &n);
   for (int i = 0; i < n; i++) {

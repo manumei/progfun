@@ -31,7 +31,7 @@ int prefix_eval(void) {
   return x * y; // if (c == '*')
 }
 
-int main(void) {
+int main(int argc, char *argv[]) {
   // recursive function reads the input char by char
   printf("%d\n", prefix_eval());
   return 0;
