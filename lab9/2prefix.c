@@ -4,7 +4,7 @@
 /* compile: gcc -std=c99 -Wall -pedantic 2prefix.c -o 2prefix */
 
 /* Description:
-    prefix operation
+    perform prefix operations
 */
 
 #include <stdio.h>

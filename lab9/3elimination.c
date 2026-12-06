@@ -4,7 +4,7 @@
 /* compile: gcc -std=c99 -Wall -pedantic 3elimination.c -o 3elimination */
 
 /* Description:
-    the timeless and magical art of elimination
+    find max score from the timeless and magical art of elimination
 */
 
 #include <stdio.h>
