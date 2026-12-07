@@ -17,18 +17,22 @@ int prefix_eval(void) {
     return c - '0';
   }
 
-  // not digit, then operand
-  // recursive case: followed by 2 expressions x and y, do x op y
-  // x and y could be digits, or could be operand-expressions)
+  // if not digit, then op with expressions x and y, recurse: x op y
+  // x and y could be digits, or could be operand-expressions
   int x = prefix_eval();
   int y = prefix_eval();
 
   // apply op
-  if (c == '+')
+  switch (c) {
+  case '+':
     return x + y;
-  if (c == '-')
+  case '-':
     return x - y;
-  return x * y; // if (c == '*')
+  case '*':
+    return x * y;
+  default:
+    return 0; // error case
+  }
 }
 
 int main(int argc, char *argv[]) {

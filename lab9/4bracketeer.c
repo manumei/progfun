@@ -16,12 +16,13 @@ int closerOf(int c) {
   case '[':
     return ']';
   default:
-    return '}'; /* c == '{' */
+    return '}'; // c == '{'
   }
 }
 
-/* Returns 1 if c is an opening bracket, 0 otherwise. */
-int isOpener(int c) { return c == '(' || c == '[' || c == '{'; }
+int isOpener(int c) { 
+  return c == '(' || c == '[' || c == '{'; 
+}
 
 int match(int expected) {
   // 'expected' is like the top of the stack where the stack holds the closing
