@@ -1,23 +1,26 @@
 /* file : 4bracketeer.c */
 /* author : Manuel Meiriño (m.meirino.ferro@student.rug.nl) */
+/* student number: S6856349 */
 /* date : 06-12-2026 */
 /* compile: gcc -std=c99 -Wall -pedantic 4bracketeer.c -o 4bracketeer */
 
 /* Description:
-    match 'em brackets
+    This program checks if the input sequence of brackets is properly nested and
+   balanced.
 */
 
 #include <stdio.h>
+#include <stdlib.h>
 
 int closerOf(int c) {
   switch (c) {
-  case '(':
-    return ')';
-  case '[':
-    return ']';
-  default:
-    return '}'; // c == '{'
-  }
+    case '(':
+      return ')';
+    case '[':
+      return ']';
+    default:
+      return '}'; // c == '{'
+    }
 }
 
 int isOpener(int c) { 
@@ -30,11 +33,12 @@ int match(int expected) {
   int c = getchar();
 
   if (isOpener(c)) {
+    // "PUSH" to the stack, a new group starts, recurse, waiting for its closer
     if (!match(closerOf(c))) {
-      return 0; // malformed! stop immediately
+      return 0;
     }
 
-    // "PUSH" to the stack, a new group starts, recurse, waiting for its closer
+    // group closed, keep reading at this level, still waiting for 'expected' (replaces a loop)
     return match(expected);
   }
 
